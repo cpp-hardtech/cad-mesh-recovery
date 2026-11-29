@@ -24,5 +24,7 @@ when available. Use records with `clean` or `warnings` status to locate the
 produced STEP files and inspect `result` for warning and validity details.
 
 Processing continues after per-file failures. The batch exits 0 when every
-input produces a STEP and 1 when any input fails. Argument and setup errors
+input produces a STEP and 1 when any input fails. If writing JSON Lines fails,
+the batch stops with exit 1. The report may end with an incomplete record, and
+the destination may contain completed STEP files. Argument and setup errors
 exit 2. Conversion uses the CLI's default STEP read-back verification.
