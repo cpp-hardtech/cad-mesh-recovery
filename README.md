@@ -92,6 +92,9 @@ cad_mesh_recovery --mesh part-analytic.step -o preview.stl --edges preview.edges
 `cad_mesh_recovery --help` lists every option. The geometry and tolerance checks are
 described in [docs/METHOD.md](docs/METHOD.md).
 
+Use the [engine comparison example](docs/COMPARE-ENGINES.md) to run both modes on
+one STL and inspect the face counts, recovered surfaces, and warnings together.
+
 ### Export and inspect TrueForm profiles
 
 `--dxf <dir>` names the output directory for DXF drawings. TrueForm can emit one drawing
