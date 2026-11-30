@@ -243,10 +243,11 @@ def stl_to_step(stl_path, step_path, *, inches=False, verify=False, smooth=False
         detail = p.stderr.strip() or f"exit code {p.returncode}"
         raise RuntimeError(f"cad_mesh_recovery failed: {detail}")
     prefix = "RESULT "
-    lines = p.stdout.splitlines()
-    if not lines or not lines[-1].startswith(prefix):
+    # Split on the CLI's newline delimiter and preserve Unicode in JSON paths.
+    line = p.stdout.rstrip("\r\n").rsplit("\n", 1)[-1]
+    if not line.startswith(prefix):
         raise RuntimeError("cad_mesh_recovery did not emit RESULT")
-    result = json.loads(lines[-1][len(prefix):])
+    result = json.loads(line[len(prefix):])
     if not result["ok"]:
         raise RuntimeError(result.get("error") or "cad_mesh_recovery failed")
     for warning in result["warnings"]:
