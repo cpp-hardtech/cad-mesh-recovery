@@ -4,6 +4,7 @@ import argparse
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -89,7 +90,16 @@ def main():
     for source in sources:
         row = convert_one(cli, args.units, source_dir, output_dir, source)
         failed = failed or row["status"] == "failed"
-        print(json.dumps(row), flush=True)
+        try:
+            print(json.dumps(row), flush=True)
+        except OSError as error:
+            # Close the failed stream before Python's shutdown flush.
+            try:
+                sys.stdout.close()
+            except OSError:
+                pass
+            print(f"Cannot write batch report: {error}", file=sys.stderr)
+            return 1
     return int(failed)
 
 
