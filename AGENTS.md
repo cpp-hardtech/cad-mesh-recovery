@@ -238,7 +238,7 @@ def stl_to_step(stl_path, step_path, *, inches=False, verify=False, smooth=False
     if inches:      cmd += ["--units", "in"]
     if not verify:  cmd += ["--no-verify"]
     if smooth:      cmd += ["--smooth"]
-    p = subprocess.run(cmd, capture_output=True, text=True)
+    p = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace")
     if p.returncode not in (0, 2):
         detail = p.stderr.strip() or f"exit code {p.returncode}"
         raise RuntimeError(f"cad_mesh_recovery failed: {detail}")
