@@ -67,7 +67,8 @@ def publish_step(source, destination, expected_solids=None):
         completed = subprocess.run(
             ["cad_mesh_recovery", str(source), "-o", str(staged), "--quiet"],
             capture_output=True,
-            text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         prefix = "RESULT "
         line = completed.stdout.strip()
